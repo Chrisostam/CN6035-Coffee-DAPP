@@ -1,0 +1,38 @@
+{
+  "name": "@hola-mundo-dapp/monorepo",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "author": "Daiana Bilbao",
+  "keywords": [
+    "ethereum",
+    "next",
+    "hardhat",
+    "rainbow",
+    "polygon",
+    "graph",
+    "monorepo",
+    "yarn",
+    "wagmi",
+    "starter",
+    "boilerplate"
+  ],
+  "scripts": {
+    "build": "npm run build -w @hola-mundo-dapp/next-app",
+    "start": "npm run start -w @hola-mundo-dapp/next-app",
+    "dev": "npm run dev -w @hola-mundo-dapp/next-app",
+    "node": "npm run chain -w @hola-mundo-dapp/hardhat",
+    "compile": "npm run compile -w @hola-mundo-dapp/hardhat",
+    "deploy": "npm run deploy -w @hola-mundo-dapp/hardhat",
+    "buyMeCoffee": "npm run buyMeCoffee -w @hola-mundo-dapp/hardhat"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "overrides": {
+    "ethers": "5.7.2"
+  },
+  "dependencies": {
+    "ethers": "5.7.2"
+  }
+}
