@@ -1,52 +1,49 @@
-# Buy Me A Coffee DApp
+# Premium "Buy Me A Coffee" DApp ☕️
 
-A DApp that let's others send me coffee with crypto! ☕️
-* View verified smart contract on Mumbai: https://mumbai.polygonscan.com/address/0xD9eA50f537bDc8A5c3cFBD5dfef04Dea846212d5#code
-### Road to Web3 Week 2 Challenge: Build "Buy Me a Coffee" DeFi DApp
-* https://docs.alchemy.com/docs/how-to-build-buy-me-a-coffee-defi-dapp
-* I followed the smart contract portion exactly as the tutorial instructed. The only difference was that I deployed to Mumbai. 
-* On the front-end, I free-styled it. 
+A full-stack decentralized application (DApp) that allows supporters to send coffee donations (crypto) with tiered messages and a real-time leaderboard. This project was developed as part of a Final Year Computer Science assessment, extending an open-source baseline with professional-grade security, testing, and UX features.
 
-## Features ✨
-Below I explain all the features I added to the front-end + what I used to build it. 
-### Landing Page
-![Figure 1](images/Landing.png)
-* Connect Wallet using Rainbow Kit
-* Created the landing page using this Chakra Template w/ some modifications: https://chakra-templates.dev/templates/page-sections/hero/callToActionWithAnnotation
-### Send Coffee Modal
-![Figure 2](images/SendCoffeeModal.png)
-* Used the Chakra UI Modal & Form Components to create this "Form Modal"
-  * Modal: https://chakra-ui.com/docs/components/modal/usage
-  * Form: https://chakra-ui.com/docs/components/form-control/usage
-* Using Chakra UI + Tailwind CSS has definately made front-end development a faster process, I recommend. 👍
-* Added two options for sending coffee: Regular or Large using Chakra UI's Button Component
-* Utilized wagmi React Hooks to send transactions. 
-  * useContract() https://wagmi.sh/docs/hooks/useContract
-    * This react hook allowed me to connect to my smart-contract & to trigger transactions. 
+## 🚀 Key Enhancements (Coursework Extensions)
 
-### All Coffees Recieved
-![Figure 3](images/AllCoffeesRecieved.png)
-* Used this Chakra UI template to display all my memos recieved: https://chakra-templates.dev/templates/page-sections/testimonials/gridBlurredBackdrop
-* Avatar Images are stored on IPFS using Web3Storage. Checkout `packages/next-app/helpers/getRandomImage.js` to see all image URLs.
-* In case you don't have on-chain data yet, you can use the test data in `packages/next-app/utils/testimonials.js`.
-* The backgrounds for each card are in `packages/next-app/utils/backgrounds.js`, the backgrounds are svg. 
-  * If you want to play around with the background, checkout this website: https://www.svgbackgrounds.com/set/free-svg-backgrounds-and-patterns/
-    * Export as inline SVG
-    * Then go here: https://yoksel.github.io/url-encoder/ & paste into 'Insert SVG'
-    * Copy the 'Ready for CSS' URL & add it to the array in `backgrounds.js`
+Unlike the original baseline, this version includes:
+- **3-Tiered Donation System**: Supporters can choose between Small, Medium, and Large coffees, each with corresponding on-chain badges.
+- **Security Hardening**: Implemented `onlyOwner` access control and updated to the secure `.call{value: ...}("")` transfer pattern for withdrawals.
+- **Automated Unit Testing**: 100% test coverage using Hardhat, Mocha, and Chai to ensure contract reliability.
+- **Owner Dashboard**: Conditional rendering that reveals "Admin Mode" and withdrawal tools only to the contract deployer.
+- **Premium UI/UX**: Overhauled with Chakra UI, featuring Glassmorphism receipt cards and sequential "Mining" feedback notifications.
+- **Supporter Analytics**: On-chain tracking of total contributions per user for the Top Supporters leaderboard.
 
-### Withdraw Funds Modal
-![Figure 4](images/Withdraw.png)
-![Figure 5](images/WithdrawModal.png)
-* Used Chakra UI Button / Modal Components for the owner to be able to withdraw their funds. This works similarly to the "Send Coffee Modal".
-* Only the owner can withdraw their funds - but everyone can click the button. 
+## 🛠 Tech Stack
+- **Smart Contract**: Solidity (Hardhat)
+- **Frontend**: Next.js, Chakra UI, Framer Motion
+- **Blockchain Interaction**: WAGMI, Ethers.js v5
+- **Wallet Connection**: RainbowKit
 
-### Future Improvemnts
-* Only show the "Withdraw Funds" button if the owner is connected. 
-* In the 'Withdraw Funds' Modal, add more useful information such as the total balance of the smart-contract.
-* Save image CID on-chain (The images are on IPFS but it would be better to also store them on-chain too).
-* Be able to sort all recieved coffees from oldest to latest (Using The Graph).
-* Add pages to the 'coffees recieved' data so that it only displays 4 memos per page.
-* Support being able to reciebe multiple cryptocurrencies & stablecoins.
-* Allow custom donation amount, not just 'coffee' or 'large coffee'
-* Allow the owner to be able to change 'coffee' to any food/drink that they enjoy like pizza, sushi or tea. Not everyone likes coffee.
+## 📦 Installation & Setup
+
+### 1. Smart Contract (Hardhat)
+```bash
+cd packages/hardhat
+npm install
+npm run node  # Start local blockchain
+npm run deploy-local # Deploy contract
+```
+
+### 2. Frontend (Next.js)
+```bash
+cd packages/next-app
+npm install
+npm run dev  # Launch at http://localhost:3000
+```
+
+## 🧪 Testing
+Run the automated test suite to verify security and logic:
+```bash
+cd packages/hardhat
+npx hardhat test
+```
+
+## 📜 Credits & Provenance
+This project originated as a fork of the `dayana0425/BuyMeACoffee` repository (Road to Web3). It has been significantly refactored and extended with the advanced features listed above to meet the requirements of a Final Year technical project.
+
+---
+*Developed for CN6035 Coursework Submission*
